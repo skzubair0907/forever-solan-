@@ -1,0 +1,487 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>FOREVER SALON</title>  
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<style>  
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth;}  
+body{color:white;background:black;}  
+
+/* NAV */
+nav{  
+display:flex;justify-content:space-between;align-items:center;
+padding:18px 50px;  
+background:rgba(0,0,0,0.6);  
+backdrop-filter: blur(10px);
+position:fixed;width:100%;z-index:1000;  
+}  
+
+nav h2{color:gold;}  
+
+nav ul{display:flex;list-style:none;gap:25px;}
+
+nav ul li a{
+color:white;text-decoration:none;position:relative;padding:5px 0;transition:0.3s;
+}
+
+nav ul li a::after{
+content:"";position:absolute;left:0;bottom:0;width:0%;height:2px;background:gold;transition:0.4s;
+}
+
+nav ul li a:hover::after{width:100%;}
+nav ul li a:hover{color:rgb(0, 110, 255);}
+
+/* SECTION */
+section{padding:100px 50px;text-align:center;background-size:cover;background-position:center;position:relative;}
+section::before{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);}
+section *{position:relative;z-index:1;}
+
+h2{color:gold;margin-bottom:20px;}
+
+/* HERO */
+.hero{
+height:100vh;
+background:url('https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=1400&q=80') center/cover;
+display:flex;align-items:center;justify-content:center;
+position:relative;
+}
+
+.hero::before{
+content:"";position:absolute;width:100%;height:100%;background:rgba(0,0,0,0.6);
+}
+
+.hero div{z-index:2;}
+.hero h1{font-size:60px;}
+
+.btn{
+padding:12px 25px;background:gold;border:none;cursor:pointer;border-radius:5px;margin-top:20px;transition:0.3s;
+}
+
+.btn:hover{transform:scale(1.05);background:#ffcc00;}
+
+/* SERVICES */
+#services{background:url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=1400&q=80');}
+.premium-services{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;}
+.service-box{width:300px;overflow:hidden;border-radius:10px;}
+.service-box img{width:100%;height:400px;object-fit:cover;transition:0.5s;}
+.service-box:hover img{transform:scale(1.1);}
+
+/* PRICE */
+#price{background:url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=80');}
+.pricing{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;}
+.price-card{background:rgba(0,0,0,0.7);padding:20px;width:300px;border-radius:10px;transition:0.3s;}
+.price-card:hover{transform:translateY(-10px);}
+
+/* BOOKING */
+#booking{background:url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1400&q=80');}
+form{max-width:500px;margin:auto;background:rgba(0,0,0,0.7);padding:20px;border-radius:10px;text-align:left;}
+form input,form select{width:100%;padding:10px;margin:5px 0;border:none;border-radius:5px;}
+
+/* MAP */
+#map{background:url('https://images.unsplash.com/photo-1502920917128-1aa500764b8a?auto=format&fit=crop&w=1400&q=80');}
+.map-container{max-width:900px;margin:auto;border-radius:15px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.6);transition:0.5s;}
+.map-container iframe{width:100%;height:400px;border:0;}
+.map-container:hover{transform:scale(1.03);}
+
+/* ===== PREMIUM FEEDBACK ===== */
+
+.review-wrapper{
+overflow:hidden;
+position:relative;
+}
+
+.reviews{
+display:flex;
+gap:25px;
+animation:scrollX 20s linear infinite;
+}
+
+@keyframes scrollX{
+0%{transform:translateX(0);}
+100%{transform:translateX(-50%);}
+}
+
+.review-card{
+min-width:300px;
+background:rgba(255,255,255,0.05);
+border-radius:15px;
+padding:25px;
+backdrop-filter: blur(12px);
+border:1px solid rgba(255,255,255,0.1);
+transition:0.4s;
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+.review-card:hover{
+transform:scale(1.1) rotate(-1deg);
+box-shadow:0 20px 50px rgba(255,215,0,0.3);
+}
+
+.review-card p{
+font-style:italic;
+margin-bottom:15px;
+line-height:1.6;
+}
+
+.review-card h4{
+color:gold;
+}
+
+/* FORM */
+.feedback-form{
+max-width:500px;
+margin:60px auto 0;
+background:rgba(255,255,255,0.05);
+padding:25px;
+border-radius:15px;
+backdrop-filter: blur(10px);
+box-shadow:0 10px 40px rgba(0,0,0,0.6);
+}
+
+.feedback-form input,
+.feedback-form textarea{
+width:100%;
+margin:10px 0;
+padding:12px;
+border:none;
+border-radius:8px;
+background:#111;
+color:white;
+}
+
+.feedback-form textarea{
+height:100px;
+}
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 768px){
+
+/* NAV */
+nav{
+padding:15px 20px;
+flex-direction:column;
+align-items:flex-start;
+}
+
+nav ul{
+flex-direction:column;
+gap:10px;
+margin-top:10px;
+}
+
+/* HERO */
+.hero h1{
+font-size:32px;
+text-align:center;
+}
+
+.hero p{
+font-size:14px;
+text-align:center;
+}
+
+/* SECTION */
+section{
+padding:80px 20px;
+}
+
+/* SERVICES */
+.premium-services{
+flex-direction:column;
+align-items:center;
+}
+
+.service-box{
+width:90%;
+}
+
+/* PRICE */
+.pricing{
+flex-direction:column;
+align-items:center;
+}
+
+.price-card{
+width:90%;
+}
+
+/* BOOKING FORM */
+form{
+width:100%;
+}
+
+/* MAP */
+.map-container iframe{
+width:100%;
+height:250px;
+}
+
+/* REVIEWS */
+.reviews{
+flex-direction:column;
+animation:none;
+}
+
+.review-card{
+min-width:90%;
+}
+
+/* FOOTER */
+#footer-pro div{
+flex-direction:column !important;
+text-align:center;
+}
+
+/* BUTTON */
+.btn{
+width:100%;
+text-align:center;
+}
+
+}
+</style>  
+</head>  
+
+<body>  
+
+<!-- NAV -->
+<nav id="navbar">  
+<h2>FOREVER SALON</h2>  
+<ul id="navLinks">  
+<li><a href="#">Home</a></li>  
+<li><a href="#services">Services</a></li>  
+<li><a href="#price">Price</a></li>  
+<li><a href="#booking">Booking</a></li>  
+<li><a href="#map">Map</a></li>  
+<li><a href="#contact">Contact</a></li>  
+</ul>  
+</nav>  
+
+<!-- HERO -->
+<div class="hero">  
+<div>  
+<h1>Premium Hair Salon</h1>  
+<p>Look Stylish. Feel Confident.</p>  
+<button class="btn" onclick="scrollToBooking()">Book Now</button>  
+</div>  
+</div>  
+
+<!-- SERVICES -->
+<section id="services" class="fade">
+<h2>Our Services</h2>
+<div class="premium-services">
+<div class="service-box"><img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=800&q=80"></div>
+<div class="service-box"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=80"></div>
+<div class="service-box"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=80"></div>
+</div>
+</section>
+
+<!-- PRICE -->
+<section id="price" class="fade">
+<h2>Our Price</h2>
+<div class="pricing">
+<div class="price-card">Haircut ₹100</div>
+<div class="price-card">Hair Color ₹300</div>
+<div class="price-card">Beard ₹80</div>
+</div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking" class="fade">
+<h2>Book Appointment</h2>
+<form id="bookingForm">
+<input type="text" placeholder="Your Name" required>
+<input type="tel" placeholder="Phone Number" required>
+<select>
+<option>Haircut</option>
+<option>Hair Color</option>
+<option>Beard Trim</option>
+</select>
+<input type="date" required>
+<input type="time" required>
+<button class="btn">Confirm Booking</button>
+</form>
+</section>
+
+<!-- MAP -->
+<section id="map" class="fade">
+<h2>Find Us on Map</h2>
+<div class="map-container">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.5876991221053!2d72.94474687425075!3d19.037881353170004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c53c33570edb%3A0xdc02bf6d86623ab2!2sForever%20Hair%20Cutting%20Salon!5e0!3m2!1sen!2sin!4v1777704223837!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+</section>
+
+<section id="feedback" style="background:#070b12;overflow:hidden;">
+<h2 style="text-align:center;color:gold;margin-bottom:50px;">What Our Clients Say</h2>
+
+<div class="review-wrapper">
+  <div class="reviews" id="reviewsContainer">
+
+    <div class="review-card">
+      <p>"Amazing haircut! Very professional service."</p>
+      <h4>- Rahul</h4>
+    </div>
+
+    <div class="review-card">
+      <p>"Best salon experience 🔥 Highly recommended!"</p>
+      <h4>- Aamir</h4>
+    </div>
+
+    <div class="review-card">
+      <p>"Clean, stylish and great staff."</p>
+      <h4>- Zubair</h4>
+    </div>
+
+  </div>
+</div>
+
+<!-- FORM -->
+<div class="feedback-form">
+<h3>Add Your Feedback</h3>
+
+<form id="feedbackForm">
+<input type="text" id="custName" placeholder="Your Name" required>
+<textarea id="custMsg" placeholder="Write your experience..." required></textarea>
+<button class="btn">Submit</button>
+</form>
+
+</div>
+</section>
+
+
+
+
+<footer>
+<section id="footer-pro" style="background:#0b0f17;padding:80px 50px;color:#ccc;">
+  
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;max-width:1200px;margin:auto;">
+    
+    <!-- LEFT -->
+    <div style="max-width:400px;">
+      <h2 style="color:white;">FOREVER <span style="color:gold;">SALON</span></h2>
+      <p style="margin-top:20px;line-height:1.6;">
+        Premium salon experience with modern styles, sharp fades, and professional grooming.
+        Book your appointment now and look your best.
+      </p>
+      <button class="btn">BOOK YOUR APPOINTMENT</button>
+    </div>
+
+    <!-- CONTACT -->
+    <div>
+      <h3 style="color:white;">Contact Us</h3>
+      <p style="margin-top:15px;">📍 Mumbai, India</p>
+      <p>📞 +91 8828249264</p>
+      <p>🕒 Mon - Sun: 10:00 AM - 9:00 PM</p>
+    </div>
+
+    <!-- SOCIAL -->
+    <div>
+      <h3 style="color:white;">Follow Us</h3>
+      <div style="margin-top:15px;display:flex;gap:10px;">
+        
+        <div style="width:40px;height:40px;background:#e1306c;border-radius:8px;display:flex;align-items:center;justify-content:center;">📷</div>
+        <div style="width:40px;height:40px;background:#1877f2;border-radius:8px;display:flex;align-items:center;justify-content:center;">f</div>
+        <div style="width:40px;height:40px;background:black;border-radius:8px;display:flex;align-items:center;justify-content:center;">🎵</div>
+        <div style="width:40px;height:40px;background:red;border-radius:8px;display:flex;align-items:center;justify-content:center;">▶</div>
+
+      </div>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div>
+      <h3 style="color:white;">Quick Links</h3>
+      <ul style="margin-top:15px;list-style:none;">
+        <li><a href="#services" style="color:#ccc;text-decoration:none;">Services</a></li>
+        <li><a href="#" style="color:#ccc;text-decoration:none;">Gallery</a></li>
+        <li><a href="#" style="color:#ccc;text-decoration:none;">Reviews</a></li>
+        <li><a href="#" style="color:#ccc;text-decoration:none;">Team</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+</section>
+<footer style="background:#dbdbdd;color:#0a0909;text-align:center;padding:20px;">
+  <p>© 2026 FOREVER SALON | All Rights Reserved</p>
+</footer>
+
+</footer>
+<script>
+
+
+
+document.addEventListener("DOMContentLoaded", function(){
+/* GSAP NAV */
+gsap.from("#navbar", {y:-80, opacity:0, duration:1});
+gsap.from("#navLinks li", {y:-20, opacity:0, stagger:0.1, delay:0.5});
+
+/* SCROLL */
+const fades = document.querySelectorAll('.fade');
+window.addEventListener('scroll', () => {
+fades.forEach(el => {
+if(el.getBoundingClientRect().top < window.innerHeight - 100){
+el.classList.add('show');
+}
+});
+});
+
+/* FUNCTIONS */
+window.scrollToBooking = () => {
+document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+};
+
+window.whatsapp = () => {
+window.open("https://wa.me/918828249264","_blank");
+};
+
+/* FORM */
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+e.preventDefault();
+alert("✅ Booking Sent!");
+this.reset();
+});
+
+});
+
+// FEEDBACK FORM
+const feedbackForm = document.getElementById("feedbackForm");
+
+if(feedbackForm){
+feedbackForm.addEventListener("submit", function(e){
+e.preventDefault();
+
+const name = document.getElementById("custName").value;
+const msg = document.getElementById("custMsg").value;
+
+const newReview = document.createElement("div");
+newReview.classList.add("review-card");
+
+newReview.innerHTML = `
+<p>"${msg}"</p>
+<h4>- ${name}</h4>
+`;
+
+document.getElementById("reviewsContainer").appendChild(newReview);
+
+/* GSAP ANIMATION FOR NEW CARD */
+gsap.from(newReview, {
+scale:0,
+opacity:0,
+duration:0.6
+});
+
+this.reset();
+});
+} 
+
+
+</script>
+
+
+</body>
+</html>
